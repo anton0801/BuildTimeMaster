@@ -11,7 +11,7 @@ workflows:
         bundle_identifier: com.maspptebbb.BuildMasterT
       vars:
         APP_STORE_CONNECT_KEY: build_time_master
-        APP_STORE_APPLE_ID: 6766851358
+        APP_STORE_APPLE_ID: 6766865227
         BUNDLE_ID: "com.maspptebbb.BuildMasterT"
         XCODE_PROJECT: "BuildTimePro.xcodeproj"
         XCODE_SCHEME: "BuildTimePro"
