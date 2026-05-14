@@ -213,7 +213,98 @@ struct LegendItem: View {
     }
 }
 
-// MARK: - Calendar View
+struct BuildTimeMasterConsentView: View {
+    let viewModel: BuildTimeMasterViewModel
+    
+    var body: some View {
+        GeometryReader { geometry in
+            ZStack {
+                Color.black.ignoresSafeArea()
+                
+                Image("time_pro")
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: geometry.size.width, height: geometry.size.height)
+                    .ignoresSafeArea().opacity(0.9)
+                
+                if geometry.size.width < geometry.size.height {
+                    VStack(spacing: 12) {
+                        Spacer()
+                        titleText
+                            .multilineTextAlignment(.center)
+                        subtitleText
+                            .multilineTextAlignment(.center)
+                        actionButtons
+                    }
+                    .padding(.bottom, 24)
+                } else {
+                    HStack {
+                        Spacer()
+                        VStack(alignment: .leading, spacing: 12) {
+                            Spacer()
+                            titleText
+                            subtitleText
+                        }
+                        Spacer()
+                        VStack {
+                            Spacer()
+                            actionButtons
+                        }
+                        Spacer()
+                    }
+                    .padding(.bottom, 24)
+                }
+            }
+        }
+        .ignoresSafeArea()
+        .preferredColorScheme(.dark)
+    }
+    
+    private var actionButtons: some View {
+        VStack(spacing: 12) {
+            actBtn1
+            actBtn2
+        }
+        .padding(.horizontal, 12)
+    }
+    
+    private var actBtn1: some View {
+        Button {
+            viewModel.acceptConsent()
+        } label: {
+            Image("time_claim")
+                .resizable()
+                .frame(width: 300, height: 55)
+        }
+    }
+    
+    private var titleText: some View {
+        Text("ALLOW NOTIFICATIONS ABOUT\nBONUSES AND PROMOS")
+            .font(.system(size: 24, weight: .heavy, design: .rounded))
+            .foregroundColor(.white)
+            .padding(.horizontal, 12)
+    }
+    
+    private var actBtn2: some View {
+        Button {
+            viewModel.skipConsent()
+        } label: {
+            Text("Skip")
+                .font(.system(size: 16, weight: .bold, design: .rounded))
+                .foregroundColor(.white.opacity(0.3))
+        }
+    }
+    
+    private var subtitleText: some View {
+        Text("STAY TUNED WITH BEST OFFERS FROM\nOUR CASINO")
+            .font(.system(size: 16, weight: .bold, design: .rounded))
+            .foregroundColor(.white.opacity(0.7))
+            .padding(.horizontal, 12)
+    }
+
+}
+
+
 struct CalendarView: View {
     @EnvironmentObject var projectStore: ProjectStore
     @Environment(\.presentationMode) var dismiss

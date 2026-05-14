@@ -252,7 +252,7 @@ struct AddStageView: View {
 // MARK: - Task Row
 struct TaskRowCard: View {
     @EnvironmentObject var projectStore: ProjectStore
-    let task: Task
+    let task: TaskItem
     let stageID: UUID
     let projectID: UUID
 
@@ -348,7 +348,7 @@ struct AddTaskView: View {
                             withAnimation { showError = true }
                             return
                         }
-                        let task = Task(
+                        let task = TaskItem(
                             name: name.trimmingCharacters(in: .whitespaces),
                             dueDate: hasDueDate ? dueDate : nil,
                             priority: priority,

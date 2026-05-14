@@ -12,7 +12,7 @@ struct TasksView: View {
         case high = "High Priority"
     }
 
-    var filteredTasks: [Task] {
+    var filteredTasks: [TaskItem] {
         var tasks = projectStore.allTasks
         if !searchText.isEmpty {
             tasks = tasks.filter { $0.name.localizedCaseInsensitiveContains(searchText) }
@@ -25,11 +25,11 @@ struct TasksView: View {
         }
     }
 
-    func projectName(for task: Task) -> String {
+    func projectName(for task: TaskItem) -> String {
         projectStore.projects.first(where: { $0.id == task.projectID })?.name ?? "—"
     }
 
-    func stageName(for task: Task) -> String {
+    func stageName(for task: TaskItem) -> String {
         projectStore.projects
             .first(where: { $0.id == task.projectID })?
             .stages.first(where: { $0.id == task.stageID })?.name ?? "—"
@@ -103,7 +103,7 @@ struct TasksView: View {
 
 struct FullTaskCard: View {
     @EnvironmentObject var projectStore: ProjectStore
-    let task: Task
+    let task: TaskItem
     let projectName: String
     let stageName: String
 

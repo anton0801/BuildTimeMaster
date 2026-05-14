@@ -35,7 +35,7 @@ struct Stage: Identifiable, Codable, Equatable {
     var status: StageStatus = .planned
     var startDate: Date = Date()
     var dependencyIDs: [UUID] = []
-    var tasks: [Task] = []
+    var tasks: [TaskItem] = []
     var notes: String = ""
     var order: Int = 0
 
@@ -107,7 +107,7 @@ enum StageStatus: String, Codable, CaseIterable {
 }
 
 // MARK: - Task
-struct Task: Identifiable, Codable, Equatable {
+struct TaskItem: Identifiable, Codable, Equatable {
     var id: UUID = UUID()
     var name: String
     var isCompleted: Bool = false
@@ -118,7 +118,7 @@ struct Task: Identifiable, Codable, Equatable {
     var notes: String = ""
     var createdAt: Date = Date()
 
-    static func == (lhs: Task, rhs: Task) -> Bool { lhs.id == rhs.id }
+    static func == (lhs: TaskItem, rhs: TaskItem) -> Bool { lhs.id == rhs.id }
 }
 
 enum TaskPriority: String, Codable, CaseIterable {
@@ -147,6 +147,73 @@ struct DelayRecord: Identifiable, Codable {
     var category: DelayCategory = .other
     var recordedAt: Date = Date()
     var resolved: Bool = false
+}
+
+struct StudioPocket: Codable {
+    let pegs: [String: String]
+    let trails: [String: String]
+    let stageURL: String?
+    let stageMode: String?
+    let unbroken: Bool
+    let consentLit: Bool
+    let consentMuted: Bool
+    let consentRecordedAt: Date?
+}
+
+enum StudioOutcome {
+    case keepResting
+    case requestConsent
+    case openStage
+    case fallbackLobby
+}
+
+indirect enum BuildTimeError: Error {
+    case emptyPegs(causedBy: BuildTimeError?)
+    case voltageFailed(reason: String, causedBy: BuildTimeError?)
+    case stageRefused(httpCode: Int, causedBy: BuildTimeError?)
+    case payloadMalformed(at: String, causedBy: BuildTimeError?)
+    case wireBroken(retries: Int, causedBy: BuildTimeError?)
+    case rateLimited(retryAfter: TimeInterval, causedBy: BuildTimeError?)
+    case clockExpired(causedBy: BuildTimeError?)
+    case wrappedSystem(label: String, original: Error)
+    
+    var label: String {
+        switch self {
+        case .emptyPegs: return "emptyPegs"
+        case .voltageFailed: return "voltageFailed"
+        case .stageRefused: return "stageRefused"
+        case .payloadMalformed: return "payloadMalformed"
+        case .wireBroken: return "wireBroken"
+        case .rateLimited: return "rateLimited"
+        case .clockExpired: return "clockExpired"
+        case .wrappedSystem: return "wrappedSystem"
+        }
+    }
+    
+    var chain: [String] {
+        var result: [String] = [label]
+        var current: BuildTimeError? = self.cause
+        while let next = current {
+            result.append(next.label)
+            current = next.cause
+        }
+        return result
+    }
+    
+    private var cause: BuildTimeError? {
+        switch self {
+        case .emptyPegs(let c),
+             .voltageFailed(_, let c),
+             .stageRefused(_, let c),
+             .payloadMalformed(_, let c),
+             .wireBroken(_, let c),
+             .rateLimited(_, let c),
+             .clockExpired(let c):
+            return c
+        case .wrappedSystem:
+            return nil
+        }
+    }
 }
 
 enum DelayCategory: String, Codable, CaseIterable {

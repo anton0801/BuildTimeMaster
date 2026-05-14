@@ -92,7 +92,7 @@ class ProjectStore: ObservableObject {
     }
 
     // MARK: - Task CRUD
-    func addTask(_ task: Task) {
+    func addTask(_ task: TaskItem) {
         guard let pIdx = projects.firstIndex(where: { $0.id == task.projectID }),
               let sIdx = projects[pIdx].stages.firstIndex(where: { $0.id == task.stageID }) else { return }
         projects[pIdx].stages[sIdx].tasks.append(task)
@@ -163,7 +163,7 @@ class ProjectStore: ObservableObject {
     }
 
     // MARK: - All Tasks
-    var allTasks: [Task] {
+    var allTasks: [TaskItem] {
         projects.flatMap { $0.stages.flatMap { $0.tasks } }
     }
 
@@ -203,24 +203,24 @@ class ProjectStore: ObservableObject {
         var s1 = Stage(name: "Demolition", plannedDuration: 5, status: .done, startDate: startDate, order: 0)
         s1.actualDuration = 6
         s1.tasks = [
-            Task(name: "Remove old cabinets", isCompleted: true, stageID: s1.id, projectID: p.id),
-            Task(name: "Remove flooring", isCompleted: true, stageID: s1.id, projectID: p.id),
-            Task(name: "Disconnect plumbing", isCompleted: true, stageID: s1.id, projectID: p.id)
+            TaskItem(name: "Remove old cabinets", isCompleted: true, stageID: s1.id, projectID: p.id),
+            TaskItem(name: "Remove flooring", isCompleted: true, stageID: s1.id, projectID: p.id),
+            TaskItem(name: "Disconnect plumbing", isCompleted: true, stageID: s1.id, projectID: p.id)
         ]
 
         let s2Start = Calendar.current.date(byAdding: .day, value: 6, to: startDate) ?? Date()
         var s2 = Stage(name: "Plumbing", plannedDuration: 7, status: .inProgress, startDate: s2Start, order: 1)
         s2.tasks = [
-            Task(name: "Install new pipes", isCompleted: true, stageID: s2.id, projectID: p.id),
-            Task(name: "Connect sink supply lines", isCompleted: false, stageID: s2.id, projectID: p.id),
-            Task(name: "Test for leaks", isCompleted: false, stageID: s2.id, projectID: p.id)
+            TaskItem(name: "Install new pipes", isCompleted: true, stageID: s2.id, projectID: p.id),
+            TaskItem(name: "Connect sink supply lines", isCompleted: false, stageID: s2.id, projectID: p.id),
+            TaskItem(name: "Test for leaks", isCompleted: false, stageID: s2.id, projectID: p.id)
         ]
 
         let s3Start = Calendar.current.date(byAdding: .day, value: 13, to: startDate) ?? Date()
         var s3 = Stage(name: "Electrical", plannedDuration: 5, status: .planned, startDate: s3Start, order: 2)
         s3.tasks = [
-            Task(name: "Install new outlets", isCompleted: false, stageID: s3.id, projectID: p.id),
-            Task(name: "Under-cabinet lighting", isCompleted: false, stageID: s3.id, projectID: p.id)
+            TaskItem(name: "Install new outlets", isCompleted: false, stageID: s3.id, projectID: p.id),
+            TaskItem(name: "Under-cabinet lighting", isCompleted: false, stageID: s3.id, projectID: p.id)
         ]
 
         let s4Start = Calendar.current.date(byAdding: .day, value: 18, to: startDate) ?? Date()
@@ -240,7 +240,7 @@ class ProjectStore: ObservableObject {
         var p2 = Project(name: "Bathroom Remodel", description: "Master bath update", startDate: p2Start, colorHex: "#3B82F6")
         let bs1 = Stage(name: "Design & Planning", plannedDuration: 3, status: .done, startDate: p2Start, order: 0)
         var bs2 = Stage(name: "Tile Work", plannedDuration: 8, status: .inProgress, startDate: Date(), order: 1)
-        bs2.tasks = [Task(name: "Install floor tiles", isCompleted: false, stageID: bs2.id, projectID: p2.id)]
+        bs2.tasks = [TaskItem(name: "Install floor tiles", isCompleted: false, stageID: bs2.id, projectID: p2.id)]
         p2.stages = [bs1, bs2]
         projects.append(p2)
 

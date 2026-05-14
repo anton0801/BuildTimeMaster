@@ -7,11 +7,41 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		8F8AA1302FB5D2190068AC4B /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 8F8AA12F2FB5D2190068AC4B /* FirebaseCore */; };
+		8F8AA1322FB5D2190068AC4B /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 8F8AA1312FB5D2190068AC4B /* FirebaseMessaging */; };
+		8F8AA1352FB5D2230068AC4B /* AppsFlyerLib in Frameworks */ = {isa = PBXBuildFile; productRef = 8F8AA1342FB5D2230068AC4B /* AppsFlyerLib */; };
+		8F8AA15A2FB5E4A40068AC4B /* PushService.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 8F8AA1532FB5E4A40068AC4B /* PushService.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		8F8AA1622FB5E4AE0068AC4B /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 8F8AA1612FB5E4AE0068AC4B /* FirebaseMessaging */; };
 		8F9F9FA72FAB50C30089B2B9 /* codemagic.yaml in Resources */ = {isa = PBXBuildFile; fileRef = 8F9F9FA62FAB50BE0089B2B9 /* codemagic.yaml */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		8F8AA1582FB5E4A40068AC4B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8F67813B2F8AD9EC00BA1736 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8F8AA1522FB5E4A40068AC4B;
+			remoteInfo = PushService;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		8F8AA15F2FB5E4A40068AC4B /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				8F8AA15A2FB5E4A40068AC4B /* PushService.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		8F6781432F8AD9EC00BA1736 /* BuildTimePro.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BuildTimePro.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8F8AA1532FB5E4A40068AC4B /* PushService.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PushService.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		8F9F9FA62FAB50BE0089B2B9 /* codemagic.yaml */ = {isa = PBXFileReference; lastKnownFileType = text.yaml; path = codemagic.yaml; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -22,6 +52,13 @@
 				Info.plist,
 			);
 			target = 8F6781422F8AD9EC00BA1736 /* BuildTimePro */;
+		};
+		8F8AA15E2FB5E4A40068AC4B /* Exceptions for "PushService" folder in "PushService" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 8F8AA1522FB5E4A40068AC4B /* PushService */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -34,6 +71,14 @@
 			path = BuildTimePro;
 			sourceTree = "<group>";
 		};
+		8F8AA1542FB5E4A40068AC4B /* PushService */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				8F8AA15E2FB5E4A40068AC4B /* Exceptions for "PushService" folder in "PushService" target */,
+			);
+			path = PushService;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -41,6 +86,17 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				8F8AA1322FB5D2190068AC4B /* FirebaseMessaging in Frameworks */,
+				8F8AA1302FB5D2190068AC4B /* FirebaseCore in Frameworks */,
+				8F8AA1352FB5D2230068AC4B /* AppsFlyerLib in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8F8AA1502FB5E4A40068AC4B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8F8AA1622FB5E4AE0068AC4B /* FirebaseMessaging in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -52,6 +108,8 @@
 			children = (
 				8F9F9FA62FAB50BE0089B2B9 /* codemagic.yaml */,
 				8F6781452F8AD9EC00BA1736 /* BuildTimePro */,
+				8F8AA1542FB5E4A40068AC4B /* PushService */,
+				8F8AA1602FB5E4AE0068AC4B /* Frameworks */,
 				8F6781442F8AD9EC00BA1736 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -60,8 +118,16 @@
 			isa = PBXGroup;
 			children = (
 				8F6781432F8AD9EC00BA1736 /* BuildTimePro.app */,
+				8F8AA1532FB5E4A40068AC4B /* PushService.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		8F8AA1602FB5E4AE0068AC4B /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -74,20 +140,48 @@
 				8F67813F2F8AD9EC00BA1736 /* Sources */,
 				8F6781402F8AD9EC00BA1736 /* Frameworks */,
 				8F6781412F8AD9EC00BA1736 /* Resources */,
+				8F8AA15F2FB5E4A40068AC4B /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				8F8AA1592FB5E4A40068AC4B /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				8F6781452F8AD9EC00BA1736 /* BuildTimePro */,
 			);
 			name = BuildTimePro;
 			packageProductDependencies = (
+				8F8AA12F2FB5D2190068AC4B /* FirebaseCore */,
+				8F8AA1312FB5D2190068AC4B /* FirebaseMessaging */,
+				8F8AA1342FB5D2230068AC4B /* AppsFlyerLib */,
 			);
 			productName = BuildTimePro;
 			productReference = 8F6781432F8AD9EC00BA1736 /* BuildTimePro.app */;
 			productType = "com.apple.product-type.application";
+		};
+		8F8AA1522FB5E4A40068AC4B /* PushService */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8F8AA15B2FB5E4A40068AC4B /* Build configuration list for PBXNativeTarget "PushService" */;
+			buildPhases = (
+				8F8AA14F2FB5E4A40068AC4B /* Sources */,
+				8F8AA1502FB5E4A40068AC4B /* Frameworks */,
+				8F8AA1512FB5E4A40068AC4B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				8F8AA1542FB5E4A40068AC4B /* PushService */,
+			);
+			name = PushService;
+			packageProductDependencies = (
+				8F8AA1612FB5E4AE0068AC4B /* FirebaseMessaging */,
+			);
+			productName = PushService;
+			productReference = 8F8AA1532FB5E4A40068AC4B /* PushService.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -102,6 +196,9 @@
 					8F6781422F8AD9EC00BA1736 = {
 						CreatedOnToolsVersion = 16.4;
 					};
+					8F8AA1522FB5E4A40068AC4B = {
+						CreatedOnToolsVersion = 16.4;
+					};
 				};
 			};
 			buildConfigurationList = 8F67813E2F8AD9EC00BA1736 /* Build configuration list for PBXProject "BuildTimePro" */;
@@ -113,12 +210,17 @@
 			);
 			mainGroup = 8F67813A2F8AD9EC00BA1736;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				8F8AA12E2FB5D2190068AC4B /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				8F8AA1332FB5D2230068AC4B /* XCRemoteSwiftPackageReference "AppsFlyerFramework" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 8F6781442F8AD9EC00BA1736 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				8F6781422F8AD9EC00BA1736 /* BuildTimePro */,
+				8F8AA1522FB5E4A40068AC4B /* PushService */,
 			);
 		};
 /* End PBXProject section */
@@ -132,6 +234,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		8F8AA1512FB5E4A40068AC4B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -142,7 +251,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		8F8AA14F2FB5E4A40068AC4B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		8F8AA1592FB5E4A40068AC4B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 8F8AA1522FB5E4A40068AC4B /* PushService */;
+			targetProxy = 8F8AA1582FB5E4A40068AC4B /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		8F67814D2F8AD9EE00BA1736 /* Debug */ = {
@@ -273,6 +397,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "Build Time Master";
 				INFOPLIST_KEY_NSCalendarsUsageDescription = "Build Time Pro uses calendar access to schedule project reminders.";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Application needs your permission to use this feature.";
+				INFOPLIST_KEY_NSUserTrackingUsageDescription = "Build Time Master interprets temporary, non-identifying execution metrics to coordinate scheduling features, stabilize background processes, and improve timing precision throughout the app experience. These metrics exist only within protected operational contexts, are never transformed into persistent identifiers, and are not employed for external tracking, behavioral analysis, or advertising-related activities.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -287,7 +412,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 15.3;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.maspptebbb.BuildMasterT;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -315,6 +440,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "Build Time Master";
 				INFOPLIST_KEY_NSCalendarsUsageDescription = "Build Time Pro uses calendar access to schedule project reminders.";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Application needs your permission to use this feature.";
+				INFOPLIST_KEY_NSUserTrackingUsageDescription = "Build Time Master interprets temporary, non-identifying execution metrics to coordinate scheduling features, stabilize background processes, and improve timing precision throughout the app experience. These metrics exist only within protected operational contexts, are never transformed into persistent identifiers, and are not employed for external tracking, behavioral analysis, or advertising-related activities.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -329,7 +455,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 15.3;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.maspptebbb.BuildMasterT;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -340,6 +466,67 @@
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				XROS_DEPLOYMENT_TARGET = 2.5;
+			};
+			name = Release;
+		};
+		8F8AA15C2FB5E4A40068AC4B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PushService/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = PushService;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.maspptebbb.BuildMasterT.PushService;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		8F8AA15D2FB5E4A40068AC4B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PushService/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = PushService;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.maspptebbb.BuildMasterT.PushService;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
 		};
@@ -364,7 +551,58 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		8F8AA15B2FB5E4A40068AC4B /* Build configuration list for PBXNativeTarget "PushService" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8F8AA15C2FB5E4A40068AC4B /* Debug */,
+				8F8AA15D2FB5E4A40068AC4B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		8F8AA12E2FB5D2190068AC4B /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.13.0;
+			};
+		};
+		8F8AA1332FB5D2230068AC4B /* XCRemoteSwiftPackageReference "AppsFlyerFramework" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/AppsFlyerSDK/AppsFlyerFramework";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 6.18.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		8F8AA12F2FB5D2190068AC4B /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8F8AA12E2FB5D2190068AC4B /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		8F8AA1312FB5D2190068AC4B /* FirebaseMessaging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8F8AA12E2FB5D2190068AC4B /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseMessaging;
+		};
+		8F8AA1342FB5D2230068AC4B /* AppsFlyerLib */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8F8AA1332FB5D2230068AC4B /* XCRemoteSwiftPackageReference "AppsFlyerFramework" */;
+			productName = AppsFlyerLib;
+		};
+		8F8AA1612FB5E4AE0068AC4B /* FirebaseMessaging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8F8AA12E2FB5D2190068AC4B /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseMessaging;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 8F67813B2F8AD9EC00BA1736 /* Project object */;
 }

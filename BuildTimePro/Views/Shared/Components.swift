@@ -169,6 +169,30 @@ struct SectionHeader: View {
     }
 }
 
+
+struct OfflineView: View {
+    var body: some View {
+        GeometryReader { geometry in
+            ZStack {
+                Color.black.ignoresSafeArea()
+                
+                Image(geometry.size.width > geometry.size.height ? "issues_bg2" : "issues_bg")
+                    .resizable().scaledToFill()
+                    .frame(width: geometry.size.width, height: geometry.size.height)
+                    .ignoresSafeArea()
+                    .blur(radius: 15)
+                    .opacity(0.4)
+                
+                Image("alert")
+                    .resizable()
+                    .frame(width: 250, height: 220)
+            }
+        }
+        .ignoresSafeArea()
+    }
+}
+
+
 // MARK: - Progress Ring
 struct ProgressRing: View {
     let progress: Double
