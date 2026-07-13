@@ -56,11 +56,6 @@ struct SplashView: View {
                     isActive: $viewModel.navigateToWeb
                 ) { EmptyView() }
                 
-                NavigationLink(
-                    destination: RootView().navigationBarBackButtonHidden(true),
-                    isActive: $viewModel.navigateToMain
-                ) { EmptyView() }
-                
                 VStack(spacing: 0) {
                     Spacer()
                     
@@ -137,7 +132,7 @@ struct SplashView: View {
                             .foregroundColor(.textPrimary)
                             .opacity(textOpacity)
                         
-                        Text("Control your repair time")
+                        Text("Load app...")
                             .font(.body(16))
                             .foregroundColor(.textSecondary)
                             .opacity(subtitleOpacity)
@@ -151,6 +146,11 @@ struct SplashView: View {
                         .opacity(textOpacity)
                         .padding(.bottom, 60)
                 }
+                
+                NavigationLink(
+                    destination: RootView().navigationBarBackButtonHidden(true),
+                    isActive: $viewModel.navigateToMain
+                ) { EmptyView() }
             }
             .task { startAnimations() }
             .fullScreenCover(isPresented: $viewModel.showPermissionPrompt) {
@@ -243,8 +243,6 @@ struct SplashView: View {
     private func stopAnimations() {
         isActive = false
         
-        // Сброс всех состояний на старт — при следующем появлении view анимации проиграются заново
-        // Используем transaction без анимации, чтобы сброс был мгновенным
         var transaction = Transaction()
         transaction.disablesAnimations = true
         withTransaction(transaction) {
@@ -271,9 +269,8 @@ struct SplashView: View {
         }
         networkMonitor.start(queue: .global(qos: .background))
     }
+    
 }
-
-// MARK: - Loading Dots
 
 private struct LoadingDots: View {
     let activeIndex: Int
@@ -347,8 +344,4 @@ private struct FloatingIcon: Identifiable {
             )
         }
     }
-}
-
-#Preview {
-    OfflineView()
 }

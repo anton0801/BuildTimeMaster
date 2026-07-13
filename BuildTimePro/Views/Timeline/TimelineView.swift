@@ -227,33 +227,21 @@ struct BuildTimeMasterConsentView: View {
                     .frame(width: geometry.size.width, height: geometry.size.height)
                     .ignoresSafeArea().opacity(0.9)
                 
-                if geometry.size.width < geometry.size.height {
-                    VStack(spacing: 12) {
-                        Spacer()
-                        titleText
-                            .multilineTextAlignment(.center)
-                        subtitleText
-                            .multilineTextAlignment(.center)
-                        actionButtons
-                    }
-                    .padding(.bottom, 24)
-                } else {
-                    HStack {
-                        Spacer()
-                        VStack(alignment: .leading, spacing: 12) {
-                            Spacer()
-                            titleText
-                            subtitleText
-                        }
-                        Spacer()
-                        VStack {
-                            Spacer()
-                            actionButtons
-                        }
-                        Spacer()
-                    }
-                    .padding(.bottom, 24)
+                VStack(spacing: 12) {
+                    Spacer()
+                    Text("ALLOW NOTIFICATIONS ABOUT BONUSES AND PROMOS")
+                        .font(.system(size: 24, weight: .heavy, design: .rounded))
+                        .foregroundColor(.white)
+                        .padding(.horizontal, 12)
+                        .multilineTextAlignment(.center)
+                    Text("STAY TUNED WITH BEST OFFERS FROM OUR CASINO")
+                        .font(.system(size: 16, weight: .bold, design: .rounded))
+                        .foregroundColor(.white.opacity(0.7))
+                        .padding(.horizontal, 12)
+                        .multilineTextAlignment(.center)
+                    actionButtons
                 }
+                .padding(.bottom, 24)
             }
         }
         .ignoresSafeArea()
@@ -278,30 +266,16 @@ struct BuildTimeMasterConsentView: View {
         }
     }
     
-    private var titleText: some View {
-        Text("ALLOW NOTIFICATIONS ABOUT\nBONUSES AND PROMOS")
-            .font(.system(size: 24, weight: .heavy, design: .rounded))
-            .foregroundColor(.white)
-            .padding(.horizontal, 12)
-    }
-    
     private var actBtn2: some View {
         Button {
             viewModel.skipConsent()
         } label: {
-            Text("Skip")
+            Text("SKIP")
                 .font(.system(size: 16, weight: .bold, design: .rounded))
-                .foregroundColor(.white.opacity(0.3))
+                .foregroundColor(.white.opacity(0.7))
         }
     }
     
-    private var subtitleText: some View {
-        Text("STAY TUNED WITH BEST OFFERS FROM\nOUR CASINO")
-            .font(.system(size: 16, weight: .bold, design: .rounded))
-            .foregroundColor(.white.opacity(0.7))
-            .padding(.horizontal, 12)
-    }
-
 }
 
 
